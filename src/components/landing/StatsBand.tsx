@@ -2,15 +2,17 @@ import { Serif } from "./Serif";
 import { revealDelay } from "./revealDelay";
 import { CountUp } from "./CountUp";
 
-// Usage figures, exact as of 2026-11-27 (€ total rounded to the euro). Fixed by hand, so they go
+// Usage figures, exact as of 2026-12-12 (€ total rounded to the euro). Fixed by hand, so they go
 // stale as usage grows. To update, run read-only in Supabase and edit the numbers:
 //   select (select count(*) from expenses where deleted_at is null),
 //          (select sum(amount) from expenses where deleted_at is null and upper(currency) = 'EUR'),
 //          (select count(*) from inventory_items), (select count(*) from shopping_lists);
+// Or with the read-only dashboard login (dashboard/.env.local): dashboard.usage_stats() gives totals.expensesAllTime
+// and totals.eurAllTime; pantry / shopping counts are the sums of daily.invAdded / daily.shopCreated.
 const STATS = [
-  { value: 10777, prefix: "€", label: "Tracked" },
-  { value: 1172, label: "Expenses Logged" },
-  { value: 164, label: "Shopping List Items" },
+  { value: 11813, prefix: "€", label: "Tracked" },
+  { value: 1263, label: "Expenses Logged" },
+  { value: 197, label: "Shopping List Items" },
   { value: 163, label: "Pantry Items" },
 ];
 

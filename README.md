@@ -77,7 +77,16 @@ The landing page is light-only: its colors don't use the app's CSS variables and
 
 **Images** in `public/landing/` (`scan-hero.png`, `scan-result.png`, `scan-added.png`, `expenses-month.png`, `shopping-location.png`, `pantry-expiry.png`, and `desktop.png` for the "Works offline, too" block) are the landing page's own light-theme shots with fake demo data (the README's dark-theme shots in `docs/screenshots/` are separate), made by `scripts/landing-screenshots.playwright.js` (mocks Supabase and the scan API with Playwright routes; run it through the Playwright MCP `browser_run_code_unsafe` tool against `npm run dev`).
 
-**Stats band.** The usage figures (bold gold-gradient numbers on the cream page background, like the hero) under the language strip (`StatsBand.tsx`: expenses logged, € tracked, pantry and shopping-list items) are fixed exact numbers (as of the date in the comment), updated by hand; the read-only SQL to refresh them is in a comment above `STATS`. Nothing reads the database at runtime for them.
+**Stats band.** The usage figures (bold gold-gradient numbers on the cream page background, like the hero) under the language strip (`StatsBand.tsx`: € tracked, expenses logged, shopping-list and pantry items) are fixed exact numbers (as of the date in the comment), updated by hand. Nothing reads the database at runtime for them.
+
+To refresh them, run this from the repo root. It uses the read-only dashboard login in `dashboard/.env.local` (see [Usage dashboard](#usage-dashboard)) and prints the four numbers in the banner's order:
+
+```bash
+set -a; . dashboard/.env.local; set +a
+psql "$DASHBOARD_DATABASE_URL" -X -A -c "with s as (select dashboard.usage_stats() s) select round((s->'totals'->>'eurAllTime')::numeric) eur, s->'totals'->>'expensesAllTime' expenses, (select sum(v::int) from jsonb_array_elements_text(s->'daily'->'shopCreated') v) shopping, (select sum(v::int) from jsonb_array_elements_text(s->'daily'->'invAdded') v) pantry from s"
+```
+
+Then put them in `STATS` in `StatsBand.tsx` and update the "as of" date in the comment above it. The € figure counts EUR expenses only. Shopping and pantry are all-time counts (deleted rows included), summed from the function's 730-day daily series, which covers all data while it is under two years old. Without the dashboard login, the raw SQL in the comment above `STATS` gives the same numbers from the Supabase SQL editor.
 
 **Hero carousel.** The hero fans out three phones at a time from five phone shots, in the app's order: scan, translated result, expenses, shopping list, pantry (`HeroCarousel.tsx`; state and ring positions in `carousel.ts`, unit-tested; the 3D fan, float and entrance styles are the `hero-*` classes in `globals.css`, since the Turbopack CSS rule in `next.config.ts` treats `*.module.css` as plain CSS). The current one is in front; the previous and next ones are smaller, pushed back, angled in and tilted outward. Every 3.5 s they rotate with a springy ease so the right-hand phone comes to the front. The phones float gently, rise into place on load, and the fan tilts slightly towards the mouse. Clicking a side phone or a dot jumps there. It pauses on hover, while focused and in a hidden tab; under reduced motion nothing moves on its own. `scan-added.png` (the success popup) is still made by the script but no longer shown.
 
