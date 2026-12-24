@@ -16,7 +16,7 @@ const LANGUAGES = [
 const FACTS = [
   { icon: WifiOff, label: "Works offline" },
   { icon: House, label: "Installs to your home screen" },
-  { icon: Mail, label: "No password needed" },
+  { icon: Mail, label: "Sign in with your email" },
   { icon: Coins, label: "20+ currencies" },
 ];
 

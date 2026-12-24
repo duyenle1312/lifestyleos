@@ -129,12 +129,11 @@ don't ship.
 1. **Nav:** logo · How it works · Features · FAQ (in-page anchors) · Log in · **Get started →**.
 2. **Hero:** "Read every receipt. / Even the ones you *can't.*" Lead: "Just moved abroad? Snap a supermarket
    receipt in any language. Lifestyle OS translates every line into English and adds it to your budget,
-   sorted and totalled." CTA "Get started free →". Fine print: "Free during beta · Email sign-in, no
-   password". Phone with `scan.png` and a floating card of three illustrative lines (Кисело мляко →
+   sorted and totalled." CTA "Get started free →". Fine print: "Free during beta · No card needed". Phone with `scan.png` and a floating card of three illustrative lines (Кисело мляко →
    Yogurt €1.29, ข้าวหอมมะลิ → Jasmine rice ฿89, Hafermilch → Oat milk €1.95).
 3. **Proof strip:** "Reads receipts in" plus language chips (Български, Deutsch, ไทย, Tiếng Việt, 日本語,
    Español, Polski, Türkçe, Português, 한국어, + any language). Facts: works offline · installs to your
-   home screen · no password needed · 20+ currencies.
+   home screen · sign in with your email · 20+ currencies.
 4. **How it works** (dark band, `id="how"`): "Settling in is hard. *Budgeting shouldn't be.*" Three cards:
    01 Snap, 02 Translated, 03 Budgeted.
 5. **Feature grid** (`id="features"`): "Your whole new life, *in one place.*" Six cards: Expenses, Any
@@ -158,7 +157,7 @@ don't ship.
      and the privacy policy.)*
    - Can I use it offline? Yes. Lists and expenses work offline and sync later. Scanning needs a connection.
 9. **Final CTA** (dark): "Your first receipt *is waiting.*" + "Free during beta. Sign in with just your
-   email. No app store, no password, no card." + light pill CTA.
+   email. No app store, no card." + light pill CTA.
 10. **Footer:** tagline, © 2026, Product links (anchors), Account (Get started / Log in), Legal (Privacy
     policy / Terms).
 
