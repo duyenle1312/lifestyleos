@@ -15,8 +15,14 @@ export function Hero() {
           Just moved abroad? Snap a supermarket receipt in any language. Lifestyle OS translates every line
           into English and adds it to your budget, sorted and totalled.
         </p>
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
           <SessionCta variant="hero" />
+          <a
+            href="#demo"
+            className="py-2 text-[15px] font-semibold underline decoration-[#14161c]/30 underline-offset-4 hover:decoration-[#14161c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14161c]"
+          >
+            Watch the demo
+          </a>
         </div>
         <p className="mt-4 text-[13px] text-[#5f626b]">Free for everyone to try · No card needed</p>
       </div>

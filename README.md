@@ -44,6 +44,10 @@ On wide screens, Expenses becomes an iPadOS-style split view (see [Desktop](#des
   <img src="docs/screenshots/scan.png" alt="Scan receipt" width="180">
 </p>
 
+**Demo video (58 seconds):** from shopping list to scanned receipt to expenses and pantry. Click to watch.
+
+[![Watch the Lifestyle OS demo](public/demo/landscape.jpg)](public/demo/landscape.mp4)
+
 ## Run
 
 ```bash
@@ -89,6 +93,8 @@ psql "$DASHBOARD_DATABASE_URL" -X -A -c "with s as (select dashboard.usage_stats
 Then put them in `STATS` in `StatsBand.tsx` and update the "as of" date in the comment above it. The € figure counts EUR expenses only. Shopping and pantry are all-time counts (deleted rows included), summed from the function's 730-day daily series, which covers all data while it is under two years old. Without the dashboard login, the raw SQL in the comment above `STATS` gives the same numbers from the Supabase SQL editor.
 
 **Hero carousel.** The hero fans out three phones at a time from five phone shots, in the app's order: scan, translated result, expenses, shopping list, pantry (`HeroCarousel.tsx`; state and ring positions in `carousel.ts`, unit-tested; the 3D fan, float and entrance styles are the `hero-*` classes in `globals.css`, since the Turbopack CSS rule in `next.config.ts` treats `*.module.css` as plain CSS). The current one is in front; the previous and next ones are smaller, pushed back, angled in and tilted outward. Every 3.5 s they rotate with a springy ease so the right-hand phone comes to the front. The phones float gently, rise into place on load, and the fan tilts slightly towards the mouse. Clicking a side phone or a dot jumps there. It pauses on hover, while focused and in a hidden tab; under reduced motion nothing moves on its own. `scan-added.png` (the success popup) is still made by the script but no longer shown.
+
+**Demo video.** The product demo has its own section right after the stats band (`Demo.tsx`, `DemoPlayer.tsx`, `#demo`), and the hero's "Watch the demo" link jumps to it. It uses the same files as the [sign-in screen](#sign-in), landscape from 768px and vertical below. Only the poster loads until the visitor taps; then it plays with sound and the browser's own controls. If it can't load, the poster comes back with a message.
 
 **Copy** comes from the approved mockup, `docs/superpowers/mockups/2026-11-27-landing-full-page.html`, and the spec, `docs/superpowers/specs/2026-11-27-landing-page-design.md`. Edit those together with the components.
 
@@ -228,7 +234,7 @@ The app can be installed ("Add to Home Screen") and opens offline.
   - *Install:* precaches the HTML of every tab (`/expenses`, `/shopping`, `/inventory`, `/scan`, `/settings`) plus the JS/CSS chunks, favicon and icons each page references, so a tab never opened online still works offline. One failing route doesn't abort the install.
   - *Page navigations (and other same-origin GETs):* network-first, falling back to the cache offline (and to `/expenses` for an unknown page), so deploys show up immediately.
   - *Static assets* (`/_next/static/`, icons): cache-first. Their URLs are hashed.
-  - *Never cached:* other origins (Supabase), `/api/*`, `/auth/*` and `.mp4` files (the sign-in demo video).
+  - *Never cached:* other origins (Supabase), `/api/*`, `/auth/*` and `.mp4` files (the demo video).
   - **Resetting caches:** bump `VERSION` in `sw.js`. On activate it deletes every cache not named for the current version. Do this if the list of tabs or precached assets changes.
 
 **Testing it.** The service worker only runs in a production build, and needs HTTPS or `localhost`.

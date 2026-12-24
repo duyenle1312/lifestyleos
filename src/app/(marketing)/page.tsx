@@ -6,6 +6,7 @@ import { StatsBand } from "@/components/landing/StatsBand";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Features } from "@/components/landing/Features";
 import { Blocks } from "@/components/landing/Blocks";
+import { Demo } from "@/components/landing/Demo";
 import { WhoFor } from "@/components/landing/WhoFor";
 import { Faq } from "@/components/landing/Faq";
 import { FinalCta } from "@/components/landing/FinalCta";
@@ -36,6 +37,7 @@ export default function LandingPage() {
         <Hero />
         <ProofStrip />
         <StatsBand />
+        <Demo />
         <WhoFor />
         <Features />
         <Blocks />

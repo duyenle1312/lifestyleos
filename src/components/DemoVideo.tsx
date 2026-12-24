@@ -5,10 +5,8 @@
 // vertical below it on phones. The story is told by on-screen text, so it works without sound.
 import { useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { DEMO_LABEL } from "@/lib/demoLabel";
 import { SPLIT_VIEW_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
-
-const DEMO_LABEL =
-  "Demo of Lifestyle OS: make a shopping list, tick it off offline, scan a German receipt, check the English translation and add it to your expenses and pantry.";
 
 export function DemoVideo({ className = "" }: { className?: string }) {
   const wide = useMediaQuery(SPLIT_VIEW_QUERY);
