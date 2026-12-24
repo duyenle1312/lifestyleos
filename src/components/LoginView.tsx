@@ -7,7 +7,9 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { AppLogo } from "./AppLogo";
+import { DemoVideo } from "./DemoVideo";
 import { EMAIL_CODE_LENGTH, isCompleteEmailCode, sanitizeEmailCode } from "@/lib/emailCode";
+import { SPLIT_VIEW_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import { useAuth } from "./AuthProvider";
 import { Sheet, Spinner } from "./ui";
 
@@ -21,6 +23,7 @@ type Mode = "password" | "link" | "sent";
 
 export function LoginView() {
   const { sendMagicLink, verifyEmailCode, signInWithPassword, isLoading, errorMessage, clearError } = useAuth();
+  const wide = useMediaQuery(SPLIT_VIEW_QUERY);
   const [mode, setMode] = useState<Mode>("link");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -74,9 +77,9 @@ export function LoginView() {
   };
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-primary-bg p-4">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-primary-bg p-4 lg:flex-row lg:gap-12 lg:px-10">
       <form
-        className="flex w-full max-w-md flex-col items-center gap-5 p-4"
+        className="flex w-full max-w-md flex-col items-center gap-5 p-4 lg:w-[400px] lg:shrink-0"
         onSubmit={(e) => {
           e.preventDefault();
           submit();
@@ -217,6 +220,11 @@ export function LoginView() {
           .
         </p>
       </form>
+
+      {/* Left of the form on wide screens, under it on phones. Phones drop it (and its sound) at the code step. */}
+      {(wide || mode !== "sent") && (
+        <DemoVideo className="mb-6 w-full max-w-[320px] lg:order-first lg:mb-0 lg:max-w-[880px] lg:min-w-0 lg:flex-1" />
+      )}
 
       {showSignUp && (
         <SignUpSheet

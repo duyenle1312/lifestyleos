@@ -48,6 +48,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return; // Supabase, fonts CDN, etc.
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
 
+  // The demo video streams in byte ranges (206), which the Cache API can't store, and is too big to keep.
+  if (url.pathname.endsWith(".mp4")) return;
+
   // Page navigations: network-first so deploys show up immediately; fall back to cache offline.
   if (request.mode === "navigate") {
     event.respondWith(networkFirst(request));

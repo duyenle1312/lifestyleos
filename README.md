@@ -130,6 +130,8 @@ Email sign-in through Supabase Auth, sent via Resend on our own domain (custom S
 | **Set Password** | Settings → Account. Email-code users can add a password; anyone can change theirs. | `components/SetPasswordSheet.tsx` |
 | **Name** | Settings → Account. Optional display name, saved to Supabase Auth user metadata (`user_metadata.full_name`). Empty removes it. | `components/NameSheet.tsx` |
 
+**Demo video.** The screen also plays a 58-second product demo (`components/DemoVideo.tsx`): landscape, left of the form, from 1024px; vertical, under the form, on narrower screens (hidden while the emailed code is being typed). It starts muted and loops; "Sound on" restarts it with audio. It doesn't start on its own under reduced motion, and disappears if it can't load (offline). Files are in `public/demo/`: `landscape.mp4` (1280×720), `vertical.mp4` (720×1280) and a `.jpg` poster for each. To replace the video, keep those names.
+
 **When emails can't be sent.** If Supabase returns the email rate-limit error, the login screen switches to the password form and says why. Password sign-up only avoids email when **Confirm email** is off in Supabase (Authentication → Sign In / Providers → Email). With it on, sign-up also sends an email and fails the same way.
 
 **Email links go through `/auth/confirm`** (the link path only; the code is verified in the app). Templates link to `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email` instead of `{{ .ConfirmationURL }}`. The page calls `verifyOtp` only when the user presses **Continue**. Email security scanners (Outlook Safe Links, Microsoft Defender) open links before the user does, and a direct verify link would be spent by that visit. `AppShell` renders this page without the login gate. See `supabase/templates/README.md`.
@@ -226,7 +228,7 @@ The app can be installed ("Add to Home Screen") and opens offline.
   - *Install:* precaches the HTML of every tab (`/expenses`, `/shopping`, `/inventory`, `/scan`, `/settings`) plus the JS/CSS chunks, favicon and icons each page references, so a tab never opened online still works offline. One failing route doesn't abort the install.
   - *Page navigations (and other same-origin GETs):* network-first, falling back to the cache offline (and to `/expenses` for an unknown page), so deploys show up immediately.
   - *Static assets* (`/_next/static/`, icons): cache-first. Their URLs are hashed.
-  - *Never cached:* other origins (Supabase), `/api/*` and `/auth/*`.
+  - *Never cached:* other origins (Supabase), `/api/*`, `/auth/*` and `.mp4` files (the sign-in demo video).
   - **Resetting caches:** bump `VERSION` in `sw.js`. On activate it deletes every cache not named for the current version. Do this if the list of tabs or precached assets changes.
 
 **Testing it.** The service worker only runs in a production build, and needs HTTPS or `localhost`.
