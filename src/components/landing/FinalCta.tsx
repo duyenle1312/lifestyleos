@@ -9,7 +9,7 @@ export function FinalCta() {
           Your first receipt <Serif gold>is waiting.</Serif>
         </h2>
         <p className="mx-auto mt-2.5 mb-6 max-w-[420px] text-sm leading-[1.45] text-[#a9abb3]">
-          Free during beta. Sign in with just your email. No app store, no card.
+          Free for everyone to try. Sign in with just your email. No app store, no card.
         </p>
         <SessionCta variant="final" />
       </div>

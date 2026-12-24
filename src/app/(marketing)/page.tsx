@@ -14,7 +14,7 @@ import { ScrollReveal } from "@/components/landing/ScrollReveal";
 
 const title = "Lifestyle OS — budget in any language";
 const description =
-  "Snap a receipt in any language. Lifestyle OS translates every line into English and adds it to your budget. Free during beta.";
+  "Snap a receipt in any language. Lifestyle OS translates every line into English and adds it to your budget. Free for everyone to try.";
 
 // Setting openGraph/twitter here replaces the parent's objects, which would drop the
 // share image from app/opengraph-image.tsx, so carry the parent's images over.

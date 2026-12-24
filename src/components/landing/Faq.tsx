@@ -1,5 +1,5 @@
 const FAQS = [
-  { q: "Is it free?", a: "Free during beta. If that changes, existing users hear first." },
+  { q: "Is it free?", a: "Yes, it's free for everyone to try. If that changes, existing users hear first." },
   {
     q: "Which languages and countries does it work with?",
     a: "Any printed receipt language, translated into English, plus the supported currencies.",

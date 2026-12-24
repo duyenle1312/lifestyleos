@@ -129,7 +129,7 @@ don't ship.
 1. **Nav:** logo · How it works · Features · FAQ (in-page anchors) · Log in · **Get started →**.
 2. **Hero:** "Read every receipt. / Even the ones you *can't.*" Lead: "Just moved abroad? Snap a supermarket
    receipt in any language. Lifestyle OS translates every line into English and adds it to your budget,
-   sorted and totalled." CTA "Get started free →". Fine print: "Free during beta · No card needed". Phone with `scan.png` and a floating card of three illustrative lines (Кисело мляко →
+   sorted and totalled." CTA "Get started free →". Fine print: "Free for everyone to try · No card needed". Phone with `scan.png` and a floating card of three illustrative lines (Кисело мляко →
    Yogurt €1.29, ข้าวหอมมะลิ → Jasmine rice ฿89, Hafermilch → Oat milk €1.95).
 3. **Proof strip:** "Reads receipts in" plus language chips (Български, Deutsch, ไทย, Tiếng Việt, 日本語,
    Español, Polski, Türkçe, Português, 한국어, + any language). Facts: works offline · installs to your
@@ -145,7 +145,7 @@ don't ship.
 7. **Who it's for** (dark band): "Made for people *who just moved.*" Three cards: digital nomads,
    international students, expats & new arrivals. This replaces testimonials until real quotes exist.
 8. **FAQ** (`id="faq"`), using native `<details>` (no JS):
-   - Is it free? Free during beta. If that changes, existing users hear first.
+   - Is it free? Yes, it's free for everyone to try. If that changes, existing users hear first.
    - Which languages and countries? Any printed receipt language, translated into English, plus the
      supported currencies.
    - Do I need an app store? No. Open it in the browser and add it to your home screen.
@@ -156,7 +156,7 @@ don't ship.
      The key is on the free tier, confirmed by the user. If it moves to a paid plan, update this answer
      and the privacy policy.)*
    - Can I use it offline? Yes. Lists and expenses work offline and sync later. Scanning needs a connection.
-9. **Final CTA** (dark): "Your first receipt *is waiting.*" + "Free during beta. Sign in with just your
+9. **Final CTA** (dark): "Your first receipt *is waiting.*" + "Free for everyone to try. Sign in with just your
    email. No app store, no card." + light pill CTA.
 10. **Footer:** tagline, © 2026, Product links (anchors), Account (Get started / Log in), Legal (Privacy
     policy / Terms).
